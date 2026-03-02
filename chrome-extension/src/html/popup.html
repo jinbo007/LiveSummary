@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveSummary</title>
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📝</span>
+        <span class="logo-text">LiveSummary</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="设置">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <section class="config-section">
+        <div class="form-group">
+          <label class="form-label">
+            <span class="label-icon">📺</span>
+            选择音频源
+          </label>
+          <select id="tabSelect" class="form-select">
+            <option value="">加载中...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span class="label-icon">🌐</span>
+            识别语言
+          </label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="language" value="zh-CN" checked>
+              <span>中文</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="language" value="en-US">
+              <span>English</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <button id="recordBtn" class="btn btn-primary btn-lg">
+          <span class="btn-icon">▶</span>
+          <span class="btn-text">开始录制</span>
+        </button>
+      </section>
+
+      <section class="status-section">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-label">状态</span>
+            <span id="statusText" class="status-value">
+              <span class="status-dot status-dot-idle"></span>
+              就绪
+            </span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">时长</span>
+            <span id="durationText" class="status-value">00:00:00</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">转写</span>
+            <span id="transcriptCount" class="status-value">0 字</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-section">
+        <div class="preview-header">
+          <span class="preview-title">📝 实时转写</span>
+          <button id="clearPreviewBtn" class="btn-text">清除</button>
+        </div>
+        <div id="transcriptPreview" class="preview-content">
+          <p class="placeholder-text">转写内容将在这里显示...</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="historyBtn" class="btn btn-secondary">
+        <span>📜 历史记录</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="../js/popup.js" type="module"></script>
+</body>
+</html>

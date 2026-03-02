@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "LiveSummary - 直播会议摘要助手",
+  "version": "1.0.0",
+  "description": "自动捕获浏览器音频，实时转写并生成智能会议摘要",
+  "icons": {
+    "16": "src/assets/icon16.png",
+    "48": "src/assets/icon48.png",
+    "128": "src/assets/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/html/popup.html",
+    "default_icon": {
+      "16": "src/assets/icon16.png",
+      "48": "src/assets/icon48.png"
+    },
+    "default_title": "LiveSummary"
+  },
+  "background": {
+    "service_worker": "src/js/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "tabCapture",
+    "storage",
+    "downloads",
+    "notifications",
+    "offscreen",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://open.bigmodel.cn/*"
+  ],
+  "options_page": "src/html/options.html",
+  "commands": {
+    "start-recording": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "开始/停止录制"
+    }
+  },
+  "minimum_chrome_version": "88"
+}

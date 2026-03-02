@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会议详情 - LiveSummary</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/detail.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <button id="backBtn" class="btn btn-icon" title="返回">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <h1 id="meetingTitle" class="page-title">会议详情</h1>
+      </div>
+      <div class="header-right">
+        <div class="export-dropdown">
+          <button id="exportBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            导出
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" data-format="pdf">📄 PDF 文档</button>
+            <button class="dropdown-item" data-format="md">📝 Markdown</button>
+            <button class="dropdown-item" data-format="docx">📘 Word 文档</button>
+            <button class="dropdown-item" data-format="txt">📋 纯文本</button>
+          </div>
+        </div>
+        <button id="copyBtn" class="btn btn-secondary" title="复制摘要">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          复制
+        </button>
+      </div>
+    </header>
+
+    <div class="meeting-meta">
+      <span class="meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span id="meetingDate">-</span>
+      </span>
+      <span class="meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="meetingDuration">-</span>
+      </span>
+      <span class="meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <a id="meetingUrl" href="#" target="_blank">来源链接</a>
+      </span>
+    </div>
+
+    <div class="tags-container" id="tagsContainer">
+    </div>
+
+    <main class="main">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="summary">摘要</button>
+        <button class="tab-btn" data-tab="transcript">转写</button>
+        <button class="tab-btn" data-tab="keypoints">关键点</button>
+      </div>
+
+      <div class="tab-content active" id="summaryTab">
+        <section class="content-section">
+          <h3 class="section-title">📝 会议摘要</h3>
+          <div id="summaryContent" class="content-text">-</div>
+        </section>
+
+        <section class="content-section">
+          <h3 class="section-title">📌 关键词</h3>
+          <div id="keywordsContent" class="keywords-list">-</div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="transcriptTab">
+        <div class="transcript-header">
+          <h3 class="section-title">📜 完整转写</h3>
+          <button id="expandAllBtn" class="btn btn-text">展开全部</button>
+        </div>
+        <div id="transcriptContent" class="transcript-list">-</div>
+      </div>
+
+      <div class="tab-content" id="keypointsTab">
+        <section class="content-section">
+          <h3 class="section-title">🔑 关键要点</h3>
+          <ul id="keypointsContent" class="keypoints-list">-</ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/detail.js" type="module"></script>
+</body>
+</html>

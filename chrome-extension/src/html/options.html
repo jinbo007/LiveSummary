@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiveSummary 设置</title>
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="page-title">LiveSummary 设置</h1>
+    </header>
+
+    <main class="main">
+      <section class="settings-section">
+        <h2 class="section-title">🔧 基础设置</h2>
+        
+        <div class="form-group">
+          <label class="form-label">识别语言</label>
+          <select id="language" class="form-select">
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ko-KR">한국어</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">摘要风格</label>
+          <select id="summaryStyle" class="form-select">
+            <option value="concise">简洁 - 200字以内摘要</option>
+            <option value="detailed">详细 - 包含主要讨论点</option>
+            <option value="bullets">要点列表 - 以bullet points呈现</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">主题</label>
+          <select id="theme" class="form-select">
+            <option value="system">跟随系统</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2 class="section-title">🔑 API 设置</h2>
+        
+        <div class="form-group">
+          <label class="form-label">AI 服务商</label>
+          <select id="apiProvider" class="form-select">
+            <option value="zhipu">智谱AI (GLM)</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">API 密钥</label>
+          <div class="input-with-btn">
+            <input type="password" id="apiKey" class="form-input" placeholder="请输入API密钥">
+            <button id="toggleApiKey" class="btn btn-icon" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <p class="form-hint">您的API密钥将安全存储在本地，不会上传到任何服务器。</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">API 端点</label>
+          <input type="text" id="apiEndpoint" class="form-input" placeholder="https://open.bigmodel.cn/api/paas/v4/chat/completions">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">模型</label>
+          <select id="apiModel" class="form-select">
+            <option value="glm-4-flash">GLM-4-Flash (智谱)</option>
+            <option value="glm-4">GLM-4 (智谱)</option>
+            <option value="gpt-3.5-turbo">GPT-3.5-Turbo (OpenAI)</option>
+            <option value="gpt-4">GPT-4 (OpenAI)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <button id="testApiBtn" class="btn btn-secondary">测试连接</button>
+          <span id="testApiResult" class="test-result"></span>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2 class="section-title">💾 存储设置</h2>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoSave" checked>
+            <span>自动保存会议记录</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">自动保存间隔</label>
+          <div class="input-with-suffix">
+            <input type="number" id="saveInterval" class="form-input" value="30" min="10" max="300">
+            <span class="input-suffix">秒</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <button id="clearDataBtn" class="btn btn-danger">清除所有数据</button>
+          <p class="form-hint">此操作将删除所有会议记录和设置，不可恢复。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="resetBtn" class="btn btn-secondary">重置默认</button>
+      <button id="saveBtn" class="btn btn-primary">保存设置</button>
+    </footer>
+  </div>
+
+  <script src="../js/options.js" type="module"></script>
+</body>
+</html>

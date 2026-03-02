@@ -1,0 +1,13 @@
+{
+  "name": "livesummary-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for live meeting transcription and summary",
+  "scripts": {
+    "build": "echo 'No build step required for Chrome extension'"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.1",
+    "docx": "^8.2.0"
+  },
+  "devDependencies": {}
+}
